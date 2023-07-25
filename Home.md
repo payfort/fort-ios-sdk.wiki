@@ -104,7 +104,7 @@ a payment using the Amazon Payment Service iOS Mobile SDK.
 
 11. Your merchant app displays the response to your customer.
 
-![transaction-workflow](images/transaction-workflow.png)
+
 
 ## Installing the Mobile SDK
 
@@ -137,14 +137,15 @@ you are required to use Cocoapods 1.9.0 or newer.**
 
 1.  Add the following code to your Podfile (inside the target section):
 
-<div class="center-column"></div> 
+```<div class="center-column"></div> 
 <pre> 
 pod 'PayFortSDK'
 </pre>
+```
 
 2.  Add the following to the bottom of your Podfile:
 
-<div class="center-column"></div> 
+```<div class="center-column"></div> 
 <pre>
  
  post_install do |installer|
@@ -158,14 +159,16 @@ pod 'PayFortSDK'
     end
 
 </pre>
+```
 
 
 3.  Run the following command:
 
-<div class="center-column"></div> 
+```<div class="center-column"></div> 
 <pre>
 pod install
 </pre>
+```
 
 **[NOTE]: Ensure it is linked once in the Linked Framework and
 Libraries or just drag the PayFortSDK.xcframework to Embedded Binaries
@@ -176,7 +179,7 @@ in the general tab in the project settings.**
 and select Open As Source Code. Insert the following XML snippet
 into the body of your file just before the final, as below:**
 
-<div class="center-column"></div> 
+```<div class="center-column"></div> 
 <pre>
 < dict>element
 <key>NSAppTransportSecurity</key>
@@ -185,6 +188,7 @@ into the body of your file just before the final, as below:**
 < /dict>
 
 </pre>
+```
 
 ### Ensuring your application does not disconnect in background mode
 
@@ -193,16 +197,17 @@ into the background make sure to add this code:
 
 **Objective-C:**
 
-<div class="center-column"></div> 
+```<div class="center-column"></div> 
 <pre>
 (void)applicationDidEnterBackground:(UIApplication *)application {
     block UIBackgroundTaskIdentifier backgroundTask; backgroundTask = [application beginBackgroundTaskWithExpirationHandler: ^ { [application endBackgroundTask:backgroundTask];
 backgroundTask = UIBackgroundTaskInvalid; }]; }
 </pre>
+```
 
 **Swift**
 
-<div class="center-column"></div> 
+```<div class="center-column"></div> 
 <pre>
 func applicationDidEnterBackground(_ application: UIApplication)
 {
@@ -212,6 +217,7 @@ var bgTask: UIBackgroundTaskIdentifier = 0 bgTask = application.beginBackgroundT
 }
 
 </pre>
+```
 
 
 
@@ -267,8 +273,8 @@ $url = 'https://sbpaymentservices.payfort.com/FortAPI/paymentApi';
 
 $arrData = array(
 'command' => 'SDK_TOKEN',
-'access_code' => 'zx0IPmPy5jp1vAz8Kpg7',
-'merchant_identifier' => 'CycHZxVj',
+'access_code' => 'xxxx',
+'merchant_identifier' => 'xxxx',
 'language' => 'en',
 'device_id'=> 'ffffffff-a9fa-0b44-7b27-29e70033c587',
 'signature' => '7cad05f0212ed933c9a5d5dffa31661acf2c827a',
@@ -292,7 +298,7 @@ echo "<pre>$result</pre>";
 
 ```shell
 curl -H "Content-Type: application/json" -d
-'{"command":"SDK_TOKEN","language":"en","access_code":"zx0IPmPy5jp1vAz8Kpg7","merchant_identifier":"CycHZxVj",,"language":"en","device_id":"ffffffff-a9fa-0b44-7b27-29e70033c587",
+'{"command":"SDK_TOKEN","language":"en","access_code":"xxxxx","merchant_identifier":"xxxx",,"language":"en","device_id":"ffffffff-a9fa-0b44-7b27-29e70033c587",
 "signature":"7cad05f0212ed933c9a5d5dffa31661acf2c827a"}'
 https://sbpaymentservices.payfort.com/FortAPI/paymentApi
 
@@ -306,8 +312,8 @@ import json
 url = 'https://sbpaymentservices.payfort.com/FortAPI/paymentApi';
 arrData = {
 'command' : 'SDK_TOKEN',
-'access_code' : 'zx0IPmPy5jp1vAz8Kpg7',
-'merchant_identifier' : 'CycHZxVj',
+'access_code' : 'xxxxxx',
+'merchant_identifier' : 'xxxxx',
 'language' : 'en',
 'device_id': 'ffffffff-a9fa-0b44-7b27-29e70033c587',
 'signature' : '7cad05f0212ed933c9a5d5dffa31661acf2c827a',
@@ -324,8 +330,8 @@ print page + '\n\n'
 
 ```java
 String jsonRequestString = "{\"command\" : \"SDK_TOKEN\" , "
-       +"\"access_code\" : \"zx0IPmPy5jp1vAz8Kpg7\", "
-       +"\"merchant_identifier\" : \"CycHZxVj\", "
+       +"\"access_code\" : \"xxxxx\", "
+       +"\"merchant_identifier\" : \"xxxxx\", "
        + "\"language\" : \"en\","
        + "\"device_id\"\"ffffffff-a9fa-0b44-7b27-29e70033c587\", "
        + "\"signature\" : \"7cad05f0212ed933c9a5d5dffa31661acf2c827a\"}";
@@ -363,8 +369,8 @@ require 'openssl'
 
 arrData = {
 'command' => 'SDK_TOKEN',
-'access_code' => 'zx0IPmPy5jp1vAz8Kpg7',
-'merchant_identifier' => 'CycHZxVj',
+'access_code' => 'xxxxxxx',
+'merchant_identifier' => 'xxxxx',
 'language' => 'en',
 'device_id'=> 'ffffffff-a9fa-0b44-7b27-29e70033c587',
 'signature' => '7cad05f0212ed933c9a5d5dffa31661acf2c827a',
@@ -469,17 +475,19 @@ payment UI.
     
 **Objective-C**
 
-  <div class="center-column"></div> 
+ ``` <div class="center-column"></div> 
   <pre>
   #import < PayFortSDK/PayFortSDK-Swift.h>
   </pre>
+```
 
 **Swift**
 
-  <div class="center-column"></div> 
+ ``` <div class="center-column"></div> 
   <pre>
   import PayFortSDK
   </pre>
+```
 
 2- **Initialize the controllers**
 
@@ -490,17 +498,20 @@ payment UI.
     
 **Objective-C**
 
-  <div class="center-column"></div> 
+ ``` <div class="center-column"></div> 
   <pre>
   PayFortController *payFort = [[PayFortController alloc]initWithEnviroment: PayFortEnviromentSandBox];
   </pre>
+```
 
 **Swift**
 
-  <div class="center-column"></div> 
+  ```
+<div class="center-column"></div> 
   <pre>
   let payFort = PayFortController.init(enviroment: .sandBox)
   </pre>
+```
 
 3-   **Preparing Request Parameters**
     
@@ -508,6 +519,7 @@ payment UI.
 
  **Objective-C**
 
+```
 <div class="center-column"></div> 
 <pre>
 NSMutableDictionary *request = [[NSMutableDictionary alloc]init];
@@ -522,9 +534,11 @@ NSMutableDictionary *request = [[NSMutableDictionary alloc]init];
 [request setValue:@"gr66zzwW9" forKey:@"token_name"]; 
 
 </pre>
+```
 
 **Swift**
 
+```
 <div class="center-column"></div> 
 <pre>
 let request = ["amount" : "1000",
@@ -536,6 +550,7 @@ let request = ["amount" : "1000",
     "sdk_token" : "token"]
 
 </pre>
+```
 
 </br>
 
@@ -547,6 +562,7 @@ completed. It only happens during the installation process. This is
 the code you need to use:
 **Objective-C**
 
+```
 <div class="center-column"></div> 
 <pre>
 [payFort callPayFortWithRequest:request currentViewController:self
@@ -562,9 +578,11 @@ the code you need to use:
     }];
 
 </pre>
+```
 
 **Swift**
 
+```
 <div class="center-column"></div> 
 <pre>
 payFort.callPayFort(withRequest: request, currentViewController: self, success: { (requestDic, responeDic) in    print("success")
@@ -575,153 +593,9 @@ payFort.callPayFort(withRequest: request, currentViewController: self, success: 
 })
 
 </pre>
+```
 
 ### iOS mobile SDK operations
-
-#### Request parameters
-
-```php
-error_reporting(E_ALL);
-ini_set('display_errors', '1');
-
-$url = 'https://sbpaymentservices.payfort.com/FortAPI/paymentApi';
-
-$arrData = array(
-'command' => 'PURCHASE',
-'access_code' => 'zx0IPmPy5jp1vAz8Kpg7',
-'merchant_identifier' => 'CycHZxVj',
-'merchant_reference' => 'XYZ9239-yu898',
-'language' => 'en',
-'signature' => '7cad05f0212ed933c9a5d5dffa31661acf2c827a',
-'order_description' => 'iPhone 6-S',
-'customer_email' => 'test@payfort.com',
-'token_name' => '7288fc8155014c57ad809d8e9574575e',
-'sdk_token' => 'Dwp78q3'
-
-);
-
-
-$ch = curl_init( $url );
-# Setup request to send json via POST.
-$data = json_encode($arrData);
-curl_setopt( $ch, CURLOPT_POSTFIELDS, $data );
-curl_setopt( $ch, CURLOPT_HTTPHEADER, array('Content-Type:application/json'));
-# Return response instead of printing.
-curl_setopt( $ch, CURLOPT_RETURNTRANSFER, true );
-# Send request.
-$result = curl_exec($ch);
-curl_close($ch);
-# Print response.
-echo "<pre>$result</pre>";
-
-```
-
-```python
-import urllib
-import urllib2
-import json
-
-url = 'https://sbpaymentservices.payfort.com/FortAPI/paymentApi';
-arrData = {
-'command':'PURCHASE',
-'access_code':'zx0IPmPy5jp1vAz8Kpg7',
-'merchant_identifier':'CycHZxVj',
-'merchant_reference':'XYZ9239-yu898',
-'language':'en',
-'signature':'7cad05f0212ed933c9a5d5dffa31661acf2c827a',
-'order_description':'iPhone 6-S',
-'customer_email':'test@payfort.com',
-'token_name' : '7288fc8155014c57ad809d8e9574575e',
-'sdk_token' : 'Dwp78q3'
-
-};
-
-values = json.dumps(arrData)
-data = urllib.urlencode(values)
-req = urllib2.Request(url, data)
-response = urllib2.urlopen(req)
-page = response.read()
-print page + '\n\n'
-```
-
-```ruby
-require 'json'
-require 'net/http'
-require 'net/https'
-require 'uri'
-require 'openssl'
-
-arrData = {
-'command' => 'PURCHASE',
-'access_code' => 'zx0IPmPy5jp1vAz8Kpg7',
-'merchant_identifier' => 'CycHZxVj',
-'merchant_reference' => 'XYZ9239-yu898',
-'language' => 'en',
-'signature' => '7cad05f0212ed933c9a5d5dffa31661acf2c827a',
-'order_description' => 'iPhone 6-S',
-'customer_email => 'test@payfort.com',
-'token_name' => '7288fc8155014c57ad809d8e9574575e',
-'sdk_token' => 'Dwp78q3'
-
-};
-
-arrData = arrData.to_json
-uri = URI.parse("https://sbpaymentservices.payfort.com/FortAPI/paymentApi")
-http = Net::HTTP.new(uri.host, uri.port)
-http.use_ssl = true
-http.verify_mode = OpenSSL::SSL::VERIFY_NONE
-request = Net::HTTP::Post.new("/v1.1/auth")
-request.add_field('Content-Type', 'application/json')
-request.body = arrData
-response = http.request(request)
-```
-
-```java
-String jsonRequestString = "{\n    \"command\": \"PURCHASE\",\n    \"access_code\": \"{{access_code}}\",\n    \"merchant_identifier\": \"{{merchant_identifier}}\",\n    \"merchant_reference\": \"test-10052\",\n    \"amount\": \"20000\",\n    \"currency\": \"AED\",\n    \"language\": \"en\",\n    \"customer_email\": \"test@payfort.com\",\n    \"signature\": \"fb466699104651adb8c3eace5a3d8ea8e2dbd4739330b7379a6ece4956bed14b\",\n    \"token_name\": \"7288fc8155014c57ad809d8e9574575e\",\n“sdk_token” : “Dwp78q3”\n\n
- }";
-
-// Define and Initialize HttpClient
-HttpClient httpClient = HttpClientBuilder.create().build();
-// Intialize HttpPOST with FORT Payment services URL
-HttpPost request = new HttpPost("https://sbpaymentservices.payfort.com/FortAPI/paymentApi");
-// Setup Http POST entity with JSON String
-StringEntity params = new StringEntity(jsonRequestString);
-// Setup request type as JSON
-request.addHeader("content-type", "application/json");
-request.setEntity(params);
-// Post request to FORT
-HttpResponse response = httpClient.execute(request);
-// Read response using StringBuilder
-StringBuilder sb = new StringBuilder();
-BufferedReader reader = new BufferedReader(new InputStreamReader(
-  response.getEntity().getContent()), 65728);
-String line = null;
-while ((line = reader.readLine()) != null) {
-sb.append(line);
-}
-// Print response
-System.out.println(sb.toString());
-
-```
-
-```shell
-{
-    "command": "PURCHASE",
-    "access_code": "{{access_code}}",
-    "merchant_identifier": "{{merchant_identifier}}",
-    "merchant_reference": "test-10052",
-    "amount": "20000",
-    "currency": "AED",
-    "language": "en",
-    "customer_email": "test@payfort.com",
-    "signature": "fb466699104651adb8c3eace5a3d8ea8e2dbd4739330b7379a6ece4956bed14b",
-    "token_name": "7288fc8155014c57ad809d8e9574575e",
-    "sdk_token" : “Dwp78q3”
-
-}
-
-
-```
 
 This is a list of the parameters you need to send when you send a
 request to the iOS SDK.
@@ -853,6 +727,7 @@ operation in the mobile SDK.
 
 **Objective-C**
 
+```
 <div class="center-column"></div> 
 <pre>
 - (void)viewDidLoad {
@@ -878,9 +753,11 @@ NSMutableDictionary *requestDictionary = [[NSMutableDictionary alloc]init];
     }];
 
 </pre>
+```
 
 **Swift**
 
+```
 <div class="center-column"></div> 
 <pre>
 let request = ["amount" : "1000",
@@ -911,6 +788,7 @@ payFort.callPayFort(withRequest: request, currentViewController: self,
 					})
 
 </pre>
+```
 
 ## Customizing the standard payment UI
 
@@ -935,7 +813,7 @@ Follow these steps to configure a customized payment UI:
 2.  Link the xib with PayFortView and bind all the IBOutlets in
     interface section IBOutlet UILabel \*titleLbl;
 
-<div class="center-column"></div> 
+```<div class="center-column"></div> 
 <pre>
 IBOutlet UIButton *BackBtn;
 IBOutlet UILabel *PriceLbl;
@@ -952,13 +830,16 @@ IBOutlet UILabel *saveCardLbl;
 IBOutlet UIImageView *imageCard;
 
 </pre>
+```
 
 3.  Assign new created xib file to Amazon Payment Services controller.
 
+```
 <div class="center-column"></div> 
 <pre>
 [payFort setPayFortCustomViewNib:@\"PayFortView2\"\];
 </pre>
+```
 
 
 **[NOTE]. If you call Arabic view and the Arabic view not existed
@@ -974,17 +855,20 @@ by using following option:
 
 **Objective-C**
 
+```
 <div class="center-column"></div> 
 <pre>  
 payFort.hideLoading = YES;
 </pre>
+```
 
 **Swift**
-
+```
 <div class="center-column"></div> 
 <pre>  
  payFort.hideLoading = true
 </pre>
+```
 
   
 
@@ -994,20 +878,20 @@ It's easy to change the presentation style from full screen to default
 by using the following property:
 
 **Objective-C**
-
+```
 <div class="center-column"></div> 
 <pre>  
 payFort.presentAsDefault  = YES;
 </pre>
-  
+ ``` 
 
 **Swift**
-  
+```  
 <div class="center-column"></div> 
 <pre>  
  payFort.presentAsDefault  = true
 </pre>
-  
+```  
 
 **[NOTE]: The default type is full screen when you set the value to
 false, when set to true it will appear according to the OS default.**
@@ -1019,20 +903,20 @@ view that shows the response results either as success or failed. You do
 so by activating the following option:
 
 **Objective-C**
-
+```
 <div class="center-column"></div> 
 <pre>  
 payFort.isShowResponsePage   = YES;
 </pre>
-  
+```  
 
 **Swift**
-  
+```  
 <div class="center-column"></div> 
 <pre>  
  payFort.isShowResponsePage  = true
 </pre>
-
+```
 ## Using a custom payment processing UI
 
 In this section we outline the key information you need to create your
@@ -1074,24 +958,13 @@ components included in the Amazon Payment Services iOS SDK:
 **titleErrorTextColor**|    <br>UIColor    |    <br>The Error Title Label text Color    |
 **titleFontStyle**|    <br>UIFont    |    <br>The Title Label Font style    |
 
-
-
-
-
-
-
-
-
-
-
-
-
 **Components Views**
 
 Item property, all these properties are available for each component.
 
 **Swift**
 
+```
 <div class="center-column"></div> 
 <pre>
 let property = Property()
@@ -1105,9 +978,11 @@ let property = Property()
         property.titleFontStyle
 
 </pre>
+```
 
 **Objective-c**
 
+```
 <div class="center-column"></div> 
 <pre>
 Property *property = [[Property alloc] init]
@@ -1121,6 +996,7 @@ Property *property = [[Property alloc] init]
         property.titleFontStyle
 
 </pre>
+```
 
 1.  **CardNumberView:**
 
@@ -1128,115 +1004,115 @@ The **CardNumberView** inheritance from UIView, **CardNumberView is**
 used to validate the card number, card brand and card number length.
 
 **Swift**
-
+```
 <div class="center-column"></div> 
 <pre>
 @IBOutlet private weak var cardNumberView: CardNumberView!
 cardNumberView.property = property
 
 </pre>
-
+```
 **Objective-c**
-
+```
 <div class="center-column"></div> 
 <pre>
 @property (nonatomic, weak) IBOutlet CardNumberView *cardNumberView;
 cardNumberView.property = property
 
 </pre>
-
+```
 2.  **ExpiryDateView**:
 
 The **ExpiryDateView** inheritance from UIView, **ExpiryDateView** is
 used to check the expiry date for the credit card.
 
 **Swift**
-
+```
 <div class="center-column"></div> 
 <pre>
 @IBOutlet private weak var expiryDateView: ExpiryDateView!
      expiryDateView.property = property
 
 </pre>
-
+```
 **Objective-c**
-
+```
 <div class="center-column"></div> 
 <pre>
 @property (nonatomic, weak) IBOutlet ExpiryDateView *expiryDateView;
      expiryDateView.property = property
 
 </pre>
-
+```
 3.  **CVCNumberView**
 
 The **CVCNumberView** inheritance from UIView, **CVCNumberView** used
 to check if cvc matches cardBrad.
 
 **Swift**
-
+```
 <div class="center-column"></div> 
 <pre>
 @IBOutlet private weak var cvcNumberView: CVCNumberView!
    cvcNumberView.property = property
 
 </pre>
-
+```
 **Objective-c**
-
+```
 <div class="center-column"></div> 
 <pre>
 @property (nonatomic, weak) IBOutlet CVCNumberView *cvcNumberView;
      cvcNumberView.property = property
 
 </pre>
-
+```
 4.  **HolderNameView**
 
 The **HolderNameView** inheritance from UIView, **HolderNameView** is
 used to fill the card holder name.
 
 **Swift**
-
+```
 <div class="center-column"></div> 
 <pre>
 @IBOutlet private weak var holderNameView: HolderNameView!
      holderNameView.property = property
 
 </pre>
-
+```
 **Objective-c**
-
+```
 <div class="center-column"></div> 
 <pre>
 @property (nonatomic, weak) IBOutlet holderNameView *holderNameView;
      holderNameView.property = property
 
 </pre>
-
+```
 5.  **ErrorLabel**
 
  It will show any error message for owner card view, you can set your
  custom UILabel, Example:
 
  **Swift**
-
+```
 <div class="center-column"></div> 
 <pre>
 @IBOutlet private weak var cardNumberErrorLabel: ErrorLabel!
    cardNumberView.errorLabel = cardNumberErrorLabel
 
 </pre>
-
+```
  **Objective-c**
-
+```
 <div class="center-column"></div> 
 <pre>
 @property (nonatomic, weak) IBOutlet ErrorLabel *cardNumberErrorLabel;
    cardNumberView.errorLabel = cardNumberErrorLabel
 
 </pre>
-
+```
 </br>
 
 **Example of components views in Objective-C and Swift**
@@ -1244,7 +1120,7 @@ used to fill the card holder name.
 This is one example of how to customize the component:
 
 **Swift**
-
+```
 <div class="center-column"></div> 
 <pre>
 let property = Property()
@@ -1255,9 +1131,9 @@ let property = Property()
     cardNumberView.property = property
 
 </pre>
-
+```
 **Objective-c**
-
+```
 <div class="center-column"></div> 
 <pre>
 Property * property = [[Property alloc] init];
@@ -1268,7 +1144,7 @@ Property * property = [[Property alloc] init];
     cardNumberView.property = property;
 
 </pre>
-
+```
 ###  Stage 3: Initiate the payment
 
 
@@ -1280,7 +1156,7 @@ to perform Direct Pay without the need for the card component, see the
 next section.
 
 **PayfortPayButton methods**
-
+```
 <div class="center-column"></div> 
 <pre>
 /**
@@ -1296,14 +1172,14 @@ next section.
     public func isRememberEnabled(_ enabled: Bool)
 
 </pre>
-
+```
 ### Sample code
 
 In this section we illustrate how you use the PayButton using sample
 code for Swift and Objective-C.
 
 **Swift**
-
+```
 <div class="center-column"></div> 
 <pre>
 @IBOutlet weak var payButton: PayButton!
@@ -1319,9 +1195,9 @@ code for Swift and Objective-C.
     }
 
 </pre>
-
+```
 **Objective-C**
-
+```
 <div class="center-column"></div> 
 <pre>
 @property (nonatomic, weak) IBOutlet PayButton *payButton;
@@ -1338,7 +1214,7 @@ code for Swift and Objective-C.
     }];
 
 </pre>
-
+```
 ## Using Direct Pay
 
 The Direct Pay feature enables Amazon Payment Services merchants to
@@ -1361,7 +1237,7 @@ customized payment UI.
 
 **\
 Swift**
-
+```
 <div class="center-column"></div> 
 <pre>
 @IBOutlet weak var directPayButton: PayButton!
@@ -1387,10 +1263,10 @@ Swift**
     }
 
 </pre>
-
+```
 **Objective-c**
 
-<div class="center-column"></div> 
+```<div class="center-column"></div> 
 <pre>
 @property (nonatomic, weak) IBOutlet PayButton *directPayButton;
     
@@ -1414,7 +1290,7 @@ Swift**
     }];
 
 </pre>
-
+```
 ## Amazon Payment Services iOS SDK transaction feedback
 
 While a transaction is processed, we will send a response directly to
@@ -1526,7 +1402,7 @@ encountered API errors due to wrong user inputs before processing the
 actual payment card transaction.
 
 **Swift**
-
+```
 <div class="center-column"></div> 
 <pre>
 let request = ["amount" : "1000",
@@ -1545,9 +1421,9 @@ let request = ["amount" : "1000",
                 })
 
 </pre>
-
+```
 **Objective-c**
-
+```
 <div class="center-column"></div> 
 <pre>
 NSMutableDictionary *request = [[NSMutableDictionary alloc]init];
@@ -1567,7 +1443,7 @@ NSMutableDictionary *request = [[NSMutableDictionary alloc]init];
     }];
 
 </pre>
-
+```
 **[NOTE]: When you make use of the Validate API call you still need
 to generate a mobile SDK token even though you are not processing a
 transaction.**
@@ -1588,7 +1464,7 @@ release. To complete the migration follow these steps:
 **Objective-C**
 
 The replace import is shown below
-
+```
 <div class="center-column"></div> 
 <pre>
 //From
@@ -1597,21 +1473,21 @@ The replace import is shown below
 #import <PayFortSDK/PayFortSDK-Swift.h>
 
 </pre>
-
+```
  **Swift import**
 
  If you're using Swift you can import PayFortSDK directly on your
  controller, there is no need to use Bridging-Header any more
-
+```
   <div class="center-column"></div> 
   <pre>
   import PayFortSDK
   </pre>
-
+```
 4.  Change callPayFortWithRequest method as below:
     
     **Objective-C**
-
+```
 <div class="center-column"></div> 
 <pre>
 //From 
@@ -1633,7 +1509,7 @@ The replace import is shown below
             }];
 
 </pre>
-
+```
  **Swift**
 
  Chane the callPayFortWithRequest request param from
@@ -1642,7 +1518,7 @@ The replace import is shown below
 5.  Change callPayFortForApplePayWithRequest method as below:
 
  **Objective-C**
-
+```
 <div class="center-column"></div> 
 <pre>
 //From
@@ -1671,7 +1547,7 @@ The replace import is shown below
                               }];
 
 </pre>
-
+```
  **Swift**
 
  Change **callPayFortForApplePay** request param from
@@ -1680,7 +1556,7 @@ The replace import is shown below
 6.  Change callPayFortForApplePay method as below
 
  **Objective-C**
-
+```
 <div class="center-column"></div> 
 <pre>
 //From
@@ -1698,7 +1574,7 @@ paycontroller.callPayFortForApplePay(withRequest: ["":""],
         }
 
 </pre>
-
+```
  **Swift**
 
  No changes necessary
@@ -1739,21 +1615,6 @@ paycontroller.callPayFortForApplePay(withRequest: ["":""],
 
  No changes needed.
 
-## Appendix: About the Software
-
-### About this software
-
-The Amazon Payment Services iOS mobile SDK allows merchants to securely
-integrate payment functionality into a native iOS app. It allows
-merchants to easily accept in-app payments.
-
-Instead of the traditional, time-consuming, and complex way of being
-redirected to the mobile browser to complete the payment, in-app
-payments can easily be offered thanks to the iOS Mobile SDK.
-
-In turn, this gives the merchants' customers a smooth, pleasing user
-experience thanks to in-app payment functions through the native
-applications.
 
 ### Supported Platforms
 
@@ -1780,8 +1641,4 @@ transactions only.
 The supported credit card payment options are VISA, MASTERCARD, American
 Express (AMEX), MADA and MEEZA.
 
-<div class="feedback" data-cat="iOS-mobile-sdk">
-	<label>Was this helpful?</label> <label class="feedbackbtn" >Yes</label> <label class="feedbackbtn">No</label>
-	<acide class="feedback-respond" hidden="true">Thank you for helping improve Amazon Payment Services' documentation. If you need help or have any questions, </acide>
-	<label class="feedback-respond contact-integration" hidden="true">Get In Touch</label> <acide class="feedback-respond" hidden="true"> or contact us on <b>integration-ps@amazon.com </b>.</acide>
-</div>
+
