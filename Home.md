@@ -799,9 +799,7 @@ business. We outline your options below.
 ### Customizing the standard payment UI
 
 You can customize the standard payment user interface in your iOS app.
-This is an example of a customized payment UI:
 
-![iOS payment layout](images/ios-mobile-SDK-Payment-Layout.png)
 
 Standard vs. Customized Mobile SDK Payment Page
 
