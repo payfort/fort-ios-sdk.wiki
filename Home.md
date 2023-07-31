@@ -137,16 +137,16 @@ you are required to use Cocoapods 1.9.0 or newer.**
 
 1.  Add the following code to your Podfile (inside the target section):
 
-```<div class="center-column"></div> 
-<pre> 
+```
+ 
 pod 'PayFortSDK'
-</pre>
+
 ```
 
 2.  Add the following to the bottom of your Podfile:
 
-```<div class="center-column"></div> 
-<pre>
+```
+
  
  post_install do |installer|
       installer.pods_project.targets.each do |target|
@@ -158,16 +158,16 @@ pod 'PayFortSDK'
       end
     end
 
-</pre>
+
 ```
 
 
 3.  Run the following command:
 
-```<div class="center-column"></div> 
-<pre>
+```
+
 pod install
-</pre>
+
 ```
 
 **[NOTE]: Ensure it is linked once in the Linked Framework and
@@ -179,15 +179,15 @@ in the general tab in the project settings.**
 and select Open As Source Code. Insert the following XML snippet
 into the body of your file just before the final, as below:**
 
-```<div class="center-column"></div> 
-<pre>
+```
+
 < dict>element
 <key>NSAppTransportSecurity</key>
 < dict>
 <key>NSAllowsArbitraryLoads</key><true/>
 < /dict>
 
-</pre>
+
 ```
 
 ### Ensuring your application does not disconnect in background mode
@@ -197,18 +197,18 @@ into the background make sure to add this code:
 
 **Objective-C:**
 
-```<div class="center-column"></div> 
-<pre>
+```
+
 (void)applicationDidEnterBackground:(UIApplication *)application {
     block UIBackgroundTaskIdentifier backgroundTask; backgroundTask = [application beginBackgroundTaskWithExpirationHandler: ^ { [application endBackgroundTask:backgroundTask];
 backgroundTask = UIBackgroundTaskInvalid; }]; }
-</pre>
+
 ```
 
 **Swift**
 
-```<div class="center-column"></div> 
-<pre>
+```
+
 func applicationDidEnterBackground(_ application: UIApplication)
 {
 var bgTask: UIBackgroundTaskIdentifier = 0 bgTask = application.beginBackgroundTask(expirationHandler:
@@ -216,7 +216,7 @@ var bgTask: UIBackgroundTaskIdentifier = 0 bgTask = application.beginBackgroundT
 })
 }
 
-</pre>
+
 ```
 
 
@@ -292,7 +292,7 @@ curl_setopt( $ch, CURLOPT_RETURNTRANSFER, true );
 $result = curl_exec($ch);
 curl_close($ch);
 # Print response.
-echo "<pre>$result</pre>";
+echo "$result";
 
 ```
 
@@ -475,18 +475,18 @@ payment UI.
     
 **Objective-C**
 
- ``` <div class="center-column"></div> 
-  <pre>
+ ``` 
+  
   #import < PayFortSDK/PayFortSDK-Swift.h>
-  </pre>
+  
 ```
 
 **Swift**
 
- ``` <div class="center-column"></div> 
-  <pre>
+ ``` 
+  
   import PayFortSDK
-  </pre>
+  
 ```
 
 2- **Initialize the controllers**
@@ -498,19 +498,19 @@ payment UI.
     
 **Objective-C**
 
- ``` <div class="center-column"></div> 
-  <pre>
+ ``` 
+  
   PayFortController *payFort = [[PayFortController alloc]initWithEnviroment: PayFortEnviromentSandBox];
-  </pre>
+  
 ```
 
 **Swift**
 
   ```
-<div class="center-column"></div> 
-  <pre>
+
+  
   let payFort = PayFortController.init(enviroment: .sandBox)
-  </pre>
+  
 ```
 
 3-   **Preparing Request Parameters**
@@ -520,8 +520,8 @@ payment UI.
  **Objective-C**
 
 ```
-<div class="center-column"></div> 
-<pre>
+
+
 NSMutableDictionary *request = [[NSMutableDictionary alloc]init];
 [request setValue:@"10000" forKey:@"amount"];
 [request setValue:@"AUTHORIZATION" forKey:@"command"];
@@ -533,14 +533,14 @@ NSMutableDictionary *request = [[NSMutableDictionary alloc]init];
 [request setValue:@"" forKey:@"payment_option"];
 [request setValue:@"gr66zzwW9" forKey:@"token_name"]; 
 
-</pre>
+
 ```
 
 **Swift**
 
 ```
-<div class="center-column"></div> 
-<pre>
+
+
 let request = ["amount" : "1000",
     "command" : "AUTHORIZATION",
     "currency" : "AED",
@@ -549,7 +549,7 @@ let request = ["amount" : "1000",
     "language" : "en",
     "sdk_token" : "token"]
 
-</pre>
+
 ```
 
 </br>
@@ -563,8 +563,8 @@ the code you need to use:
 **Objective-C**
 
 ```
-<div class="center-column"></div> 
-<pre>
+
+
 [payFort callPayFortWithRequest:request currentViewController:self
                             success:^(NSDictionary *requestDic, NSDictionary *responeDic) { NSLog(@"Success");
         NSLog(@"responeDic=%@",responeDic);
@@ -577,14 +577,14 @@ the code you need to use:
         NSLog(@"responeDic=%@",responeDic);
     }];
 
-</pre>
+
 ```
 
 **Swift**
 
 ```
-<div class="center-column"></div> 
-<pre>
+
+
 payFort.callPayFort(withRequest: request, currentViewController: self, success: { (requestDic, responeDic) in    print("success")
         },
         canceled: { (requestDic, responeDic) in
@@ -592,7 +592,7 @@ payFort.callPayFort(withRequest: request, currentViewController: self, success: 
         },    faild: { (requestDic, responeDic, message) in print("faild")
 })
 
-</pre>
+
 ```
 
 ### iOS mobile SDK operations
@@ -728,8 +728,8 @@ operation in the mobile SDK.
 **Objective-C**
 
 ```
-<div class="center-column"></div> 
-<pre>
+
+
 - (void)viewDidLoad {
     [super viewDidLoad];
     payfort = [[PayFortController alloc] initWithEnviroment:PayFortEnviromentSandBox];
@@ -752,14 +752,14 @@ NSMutableDictionary *requestDictionary = [[NSMutableDictionary alloc]init];
         
     }];
 
-</pre>
+
 ```
 
 **Swift**
 
 ```
-<div class="center-column"></div> 
-<pre>
+
+
 let request = ["amount" : "1000",
                            "command" : "AUTHORIZATION",
                            "currency" : "AED",
@@ -787,7 +787,7 @@ payFort.callPayFort(withRequest: request, currentViewController: self,
                                         print("responeDic=\(responeDic)")
 					})
 
-</pre>
+
 ```
 
 ## Customizing the standard payment UI
@@ -813,8 +813,8 @@ Follow these steps to configure a customized payment UI:
 2.  Link the xib with PayFortView and bind all the IBOutlets in
     interface section IBOutlet UILabel \*titleLbl;
 
-```<div class="center-column"></div> 
-<pre>
+```
+
 IBOutlet UIButton *BackBtn;
 IBOutlet UILabel *PriceLbl;
 IBOutlet JVFloatLabeledTextField *CardNameTxt; 
@@ -829,16 +829,16 @@ IBOutlet UIButton *paymentBtn;
 IBOutlet UILabel *saveCardLbl;
 IBOutlet UIImageView *imageCard;
 
-</pre>
+
 ```
 
 3.  Assign new created xib file to Amazon Payment Services controller.
 
 ```
-<div class="center-column"></div> 
-<pre>
+
+
 [payFort setPayFortCustomViewNib:@\"PayFortView2\"\];
-</pre>
+
 ```
 
 
@@ -856,18 +856,18 @@ by using following option:
 **Objective-C**
 
 ```
-<div class="center-column"></div> 
-<pre>  
+
+  
 payFort.hideLoading = YES;
-</pre>
+
 ```
 
 **Swift**
 ```
-<div class="center-column"></div> 
-<pre>  
+
+  
  payFort.hideLoading = true
-</pre>
+
 ```
 
   
@@ -879,18 +879,18 @@ by using the following property:
 
 **Objective-C**
 ```
-<div class="center-column"></div> 
-<pre>  
+
+  
 payFort.presentAsDefault  = YES;
-</pre>
+
  ``` 
 
 **Swift**
 ```  
-<div class="center-column"></div> 
-<pre>  
+
+  
  payFort.presentAsDefault  = true
-</pre>
+
 ```  
 
 **[NOTE]: The default type is full screen when you set the value to
@@ -904,18 +904,18 @@ so by activating the following option:
 
 **Objective-C**
 ```
-<div class="center-column"></div> 
-<pre>  
+
+  
 payFort.isShowResponsePage   = YES;
-</pre>
+
 ```  
 
 **Swift**
 ```  
-<div class="center-column"></div> 
-<pre>  
+
+  
  payFort.isShowResponsePage  = true
-</pre>
+
 ```
 ## Using a custom payment processing UI
 
@@ -965,8 +965,8 @@ Item property, all these properties are available for each component.
 **Swift**
 
 ```
-<div class="center-column"></div> 
-<pre>
+
+
 let property = Property()
         property.textColor
         property.fontStyle
@@ -977,14 +977,14 @@ let property = Property()
         property.titleErrorTextColor
         property.titleFontStyle
 
-</pre>
+
 ```
 
 **Objective-c**
 
 ```
-<div class="center-column"></div> 
-<pre>
+
+
 Property *property = [[Property alloc] init]
         property.textColor
         property.fontStyle
@@ -995,7 +995,7 @@ Property *property = [[Property alloc] init]
         property.titleErrorTextColor
         property.titleFontStyle
 
-</pre>
+
 ```
 
 1.  **CardNumberView:**
@@ -1005,21 +1005,21 @@ used to validate the card number, card brand and card number length.
 
 **Swift**
 ```
-<div class="center-column"></div> 
-<pre>
+
+
 @IBOutlet private weak var cardNumberView: CardNumberView!
 cardNumberView.property = property
 
-</pre>
+
 ```
 **Objective-c**
 ```
-<div class="center-column"></div> 
-<pre>
+
+
 @property (nonatomic, weak) IBOutlet CardNumberView *cardNumberView;
 cardNumberView.property = property
 
-</pre>
+
 ```
 2.  **ExpiryDateView**:
 
@@ -1028,21 +1028,21 @@ used to check the expiry date for the credit card.
 
 **Swift**
 ```
-<div class="center-column"></div> 
-<pre>
+
+
 @IBOutlet private weak var expiryDateView: ExpiryDateView!
      expiryDateView.property = property
 
-</pre>
+
 ```
 **Objective-c**
 ```
-<div class="center-column"></div> 
-<pre>
+
+
 @property (nonatomic, weak) IBOutlet ExpiryDateView *expiryDateView;
      expiryDateView.property = property
 
-</pre>
+
 ```
 3.  **CVCNumberView**
 
@@ -1051,21 +1051,21 @@ to check if cvc matches cardBrad.
 
 **Swift**
 ```
-<div class="center-column"></div> 
-<pre>
+
+
 @IBOutlet private weak var cvcNumberView: CVCNumberView!
    cvcNumberView.property = property
 
-</pre>
+
 ```
 **Objective-c**
 ```
-<div class="center-column"></div> 
-<pre>
+
+
 @property (nonatomic, weak) IBOutlet CVCNumberView *cvcNumberView;
      cvcNumberView.property = property
 
-</pre>
+
 ```
 4.  **HolderNameView**
 
@@ -1074,21 +1074,21 @@ used to fill the card holder name.
 
 **Swift**
 ```
-<div class="center-column"></div> 
-<pre>
+
+
 @IBOutlet private weak var holderNameView: HolderNameView!
      holderNameView.property = property
 
-</pre>
+
 ```
 **Objective-c**
 ```
-<div class="center-column"></div> 
-<pre>
+
+
 @property (nonatomic, weak) IBOutlet holderNameView *holderNameView;
      holderNameView.property = property
 
-</pre>
+
 ```
 5.  **ErrorLabel**
 
@@ -1097,21 +1097,21 @@ used to fill the card holder name.
 
  **Swift**
 ```
-<div class="center-column"></div> 
-<pre>
+
+
 @IBOutlet private weak var cardNumberErrorLabel: ErrorLabel!
    cardNumberView.errorLabel = cardNumberErrorLabel
 
-</pre>
+
 ```
  **Objective-c**
 ```
-<div class="center-column"></div> 
-<pre>
+
+
 @property (nonatomic, weak) IBOutlet ErrorLabel *cardNumberErrorLabel;
    cardNumberView.errorLabel = cardNumberErrorLabel
 
-</pre>
+
 ```
 </br>
 
@@ -1121,8 +1121,8 @@ This is one example of how to customize the component:
 
 **Swift**
 ```
-<div class="center-column"></div> 
-<pre>
+
+
 let property = Property()
     property.textColor = .yellow
     property.backgroundColor = .green
@@ -1130,12 +1130,12 @@ let property = Property()
     property.titleTextColor = .red    
     cardNumberView.property = property
 
-</pre>
+
 ```
 **Objective-c**
 ```
-<div class="center-column"></div> 
-<pre>
+
+
 Property * property = [[Property alloc] init];
     property.textColor = UIColor.yellowColor;
     property.backgroundColor = UIColor.greenColor;
@@ -1143,7 +1143,7 @@ Property * property = [[Property alloc] init];
     property.titleTextColor = UIColor.redColor;    
     cardNumberView.property = property;
 
-</pre>
+
 ```
 ###  Stage 3: Initiate the payment
 
@@ -1157,8 +1157,8 @@ next section.
 
 **PayfortPayButton methods**
 ```
-<div class="center-column"></div> 
-<pre>
+
+
 /**
      Update Request After doing Setup
      - Parameter request: a new request dictionary
@@ -1171,7 +1171,7 @@ next section.
      */
     public func isRememberEnabled(_ enabled: Bool)
 
-</pre>
+
 ```
 ### Sample code
 
@@ -1180,8 +1180,8 @@ code for Swift and Objective-C.
 
 **Swift**
 ```
-<div class="center-column"></div> 
-<pre>
+
+
 @IBOutlet weak var payButton: PayButton!
     
     let builder = PayComponents(cardNumberView: cardNumberView, expiryDateView: expiryDateView, cvcNumberView: cvcNumberView, holderNameView: holderNameView, rememberMe: saveCardSwitch.isOn)
@@ -1194,12 +1194,12 @@ code for Swift and Objective-C.
     // Process faild
     }
 
-</pre>
+
 ```
 **Objective-C**
 ```
-<div class="center-column"></div> 
-<pre>
+
+
 @property (nonatomic, weak) IBOutlet PayButton *payButton;
     
     PayComponents *builder = [[PayComponents alloc] initWithCardNumberView:cardNumberView expiryDateView: expiryDateView cvcNumberView: cvcNumberView, holderNameView: holderNameView rememberMe: saveCardSwitch.on];
@@ -1213,7 +1213,7 @@ code for Swift and Objective-C.
     } Faild:^(NSDictionary *requestDic, NSDictionary *responeDic, NSString *message) {
     }];
 
-</pre>
+
 ```
 ## Using Direct Pay
 
@@ -1238,8 +1238,8 @@ customized payment UI.
 **\
 Swift**
 ```
-<div class="center-column"></div> 
-<pre>
+
+
 @IBOutlet weak var directPayButton: PayButton!
     
     // request should has all mandatory params and also you need to send card_security_code, token_name
@@ -1262,12 +1262,12 @@ Swift**
     // Process faild
     }
 
-</pre>
+
 ```
 **Objective-c**
 
-```<div class="center-column"></div> 
-<pre>
+```
+
 @property (nonatomic, weak) IBOutlet PayButton *directPayButton;
     
     NSMutableDictionary *requestDictionary = [[NSMutableDictionary alloc]init];
@@ -1289,7 +1289,7 @@ Swift**
     } Faild:^(NSDictionary *requestDic, NSDictionary *responeDic, NSString *message) {
     }];
 
-</pre>
+
 ```
 ## Amazon Payment Services iOS SDK transaction feedback
 
@@ -1403,8 +1403,8 @@ actual payment card transaction.
 
 **Swift**
 ```
-<div class="center-column"></div> 
-<pre>
+
+
 let request = ["amount" : "1000",
                "command" : "AUTHORIZATION",
                "currency" : "AED",
@@ -1418,14 +1418,14 @@ let request = ["amount" : "1000",
                  // Process success
                 } faild: { (requestDic, responeDic, message) in
                  // Process faild
-                })
+                }
 
-</pre>
+
 ```
 **Objective-c**
 ```
-<div class="center-column"></div> 
-<pre>
+
+
 NSMutableDictionary *request = [[NSMutableDictionary alloc]init];
     [requestDictionary setValue:@"10000" forKey:@"amount"];
     [requestDictionary setValue:@"AUTHORIZATION" forKey:@"command"];
@@ -1442,7 +1442,7 @@ NSMutableDictionary *request = [[NSMutableDictionary alloc]init];
     } Faild:^(NSDictionary *requestDic, NSDictionary *responeDic, NSString *message) {
     }];
 
-</pre>
+
 ```
 **[NOTE]: When you make use of the Validate API call you still need
 to generate a mobile SDK token even though you are not processing a
@@ -1465,31 +1465,31 @@ release. To complete the migration follow these steps:
 
 The replace import is shown below
 ```
-<div class="center-column"></div> 
-<pre>
+
+
 //From
 #import <PayFortSDK/PayFortSDK>
 //To 
 #import <PayFortSDK/PayFortSDK-Swift.h>
 
-</pre>
+
 ```
  **Swift import**
 
  If you're using Swift you can import PayFortSDK directly on your
  controller, there is no need to use Bridging-Header any more
 ```
-  <div class="center-column"></div> 
-  <pre>
+  
+  
   import PayFortSDK
-  </pre>
+  
 ```
 4.  Change callPayFortWithRequest method as below:
     
     **Objective-C**
 ```
-<div class="center-column"></div> 
-<pre>
+
+
 //From 
 [payFort callPayFortWithRequest:myRequest currentViewController:self
                 Success:^(NSDictionary *requestDic, NSDictionary *responeDic) {
@@ -1508,7 +1508,7 @@ The replace import is shown below
             } faild:^(NSDictionary *requestDic, NSDictionary *responeDic,                                 
             }];
 
-</pre>
+
 ```
  **Swift**
 
@@ -1519,8 +1519,8 @@ The replace import is shown below
 
  **Objective-C**
 ```
-<div class="center-column"></div> 
-<pre>
+
+
 //From
 [payFort callPayFortForApplePayWithRequest:myRequest
                     applePayPayment:payment
@@ -1546,7 +1546,7 @@ The replace import is shown below
                                
                               }];
 
-</pre>
+
 ```
  **Swift**
 
@@ -1557,8 +1557,8 @@ The replace import is shown below
 
  **Objective-C**
 ```
-<div class="center-column"></div> 
-<pre>
+
+
 //From
 paycontroller.callPayFortForApplePay(withRequest: ["":""],
                                              applePay: payment,
@@ -1573,7 +1573,7 @@ paycontroller.callPayFortForApplePay(withRequest: ["":""],
                                              } faild: { (requestDic, responeDic, message) in
         }
 
-</pre>
+
 ```
  **Swift**
 
