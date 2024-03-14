@@ -272,7 +272,7 @@ ini_set('display_errors', '1');
 $url = 'https://sbpaymentservices.payfort.com/FortAPI/paymentApi';
 
 $arrData = array(
-'command' => 'SDK_TOKEN',
+'service_command' => 'SDK_TOKEN',
 'access_code' => 'xxxx',
 'merchant_identifier' => 'xxxx',
 'language' => 'en',
@@ -298,7 +298,7 @@ echo "$result";
 
 ```shell
 curl -H "Content-Type: application/json" -d
-'{"command":"SDK_TOKEN","language":"en","access_code":"xxxxx","merchant_identifier":"xxxx",,"language":"en","device_id":"ffffffff-a9fa-0b44-7b27-29e70033c587",
+'{"service_command":"SDK_TOKEN","language":"en","access_code":"xxxxx","merchant_identifier":"xxxx",,"language":"en","device_id":"ffffffff-a9fa-0b44-7b27-29e70033c587",
 "signature":"7cad05f0212ed933c9a5d5dffa31661acf2c827a"}'
 https://sbpaymentservices.payfort.com/FortAPI/paymentApi
 
@@ -311,7 +311,7 @@ import json
 
 url = 'https://sbpaymentservices.payfort.com/FortAPI/paymentApi';
 arrData = {
-'command' : 'SDK_TOKEN',
+'service_command' : 'SDK_TOKEN',
 'access_code' : 'xxxxxx',
 'merchant_identifier' : 'xxxxx',
 'language' : 'en',
@@ -329,7 +329,7 @@ print page + '\n\n'
 ```
 
 ```java
-String jsonRequestString = "{\"command\" : \"SDK_TOKEN\" , "
+String jsonRequestString = "{\"service_command\" : \"SDK_TOKEN\" , "
        +"\"access_code\" : \"xxxxx\", "
        +"\"merchant_identifier\" : \"xxxxx\", "
        + "\"language\" : \"en\","
@@ -368,7 +368,7 @@ require 'uri'
 require 'openssl'
 
 arrData = {
-'command' => 'SDK_TOKEN',
+'service_command' => 'SDK_TOKEN',
 'access_code' => 'xxxxxxx',
 'merchant_identifier' => 'xxxxx',
 'language' => 'en',
